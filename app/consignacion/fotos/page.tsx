@@ -26,8 +26,8 @@ export default async function Fotos({ searchParams }: { searchParams: Promise<{ 
         <h1 className={styles.title}>Fotos de tu vehículo</h1>
         <p id="estado" role="status" aria-live="polite" className={styles.status}>Cargando tu consignación…</p>
         <section id="paso" className={styles.panel} hidden>
-          <label htmlFor="indice" className="mr-2 font-semibold">Toma</label><select id="indice" className="min-h-11 max-w-full rounded-lg border border-white/20 bg-zinc-900 px-3" />
-          <h2 id="titulo" className="mt-4 text-2xl font-semibold" /><p id="guia" className="mt-1 text-zinc-300" />
+          <label htmlFor="indice" className="mr-2 font-semibold">Toma</label><select id="indice" className="min-h-11 max-w-full rounded-full border border-white/10 bg-white/5 px-3" />
+          <h2 id="titulo" className="mt-5 text-xl font-semibold tracking-tight" /><p id="guia" className="mt-2 text-sm leading-relaxed text-zinc-300" />
           <figure><img id="ejemplo" alt="" /><figcaption>Foto de referencia</figcaption></figure>
           <figure id="vista" hidden><img id="preview" alt="Tu fotografía" /><figcaption>Tu fotografía</figcaption></figure>
           <div className="flex flex-wrap gap-2"><button id="camara" className="btn-base btn-primary">Tomar foto</button><button id="galeria" className="btn-base btn-silver">Elegir de la galería</button></div>
@@ -36,7 +36,10 @@ export default async function Fotos({ searchParams }: { searchParams: Promise<{ 
           <button id="siguiente" className="btn-base btn-silver mt-3" hidden>Siguiente toma</button>
         </section>
         <button id="reintentar" className="btn-base btn-silver mt-3" hidden>Reintentar</button><button id="enviar" className="btn-base btn-primary mt-3" hidden>Finalizar consignación</button>
-        <GuardarEnlace key={ficha} ficha={ficha} />
+        <details className={styles.save}>
+          <summary>Guardar o compartir enlace</summary>
+          <GuardarEnlace key={ficha} ficha={ficha} compacto />
+        </details>
       </div>
       <Script src={assets + "captura.js?v=1.4.1"} strategy="afterInteractive" />
     </main>
