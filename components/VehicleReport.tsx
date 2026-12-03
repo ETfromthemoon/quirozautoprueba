@@ -62,12 +62,12 @@ export default function VehicleReport({ car, report, demo = false }: Props) {
 
   return <main className="min-h-dvh bg-ink-950 text-ink-50">
     <ChapterNav chapters={chapters} />
-    <header className="fixed inset-x-0 top-0 z-50 py-3"><div className="mx-auto max-w-6xl px-4"><div className="glass-dark grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-full px-3 py-1.5 sm:gap-3 sm:px-5">
+    <header className="fixed inset-x-0 top-0 z-50 py-3"><div className="mx-auto max-w-6xl px-4"><div className="glass-dark grid grid-cols-[auto_minmax(0,1fr)_auto] items-center sm:grid-cols-[1fr_auto_1fr] gap-2 rounded-full px-3 py-1.5 sm:gap-3 sm:px-5">
       <div className="flex min-w-0 items-center gap-1 sm:gap-2">
         <Link href={`/vehiculo/${car.id}`} aria-label="Volver a la ficha del vehículo" className="btn-ghost min-h-11 shrink-0 !px-2.5"><ArrowLeftIcon className="h-4 w-4" /></Link>
-        <Logo variant="horizontal" className="h-[4.5rem] w-auto shrink-0 sm:h-[5.25rem] md:h-24" />
+        <Logo variant="horizontal" className="h-12 w-auto shrink-0 min-[420px]:h-[4.5rem] sm:h-[5.25rem] md:h-24" />
       </div>
-      <span className="flex items-center justify-center gap-1 whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.12em] text-ink-200 sm:gap-2 sm:text-[11px] sm:tracking-[0.18em]">{demo ? <ScanIcon className="hidden h-4 w-4 text-accent-500 sm:block" /> : <LockIcon className="hidden h-4 w-4 text-accent-500 sm:block" />}Informes privados</span>
+      <span className="flex items-center justify-center gap-1 text-center text-[9px] sm:whitespace-nowrap font-bold uppercase tracking-[0.12em] text-ink-200 sm:gap-2 sm:text-[11px] sm:tracking-[0.18em]">{demo ? <ScanIcon className="hidden h-4 w-4 text-accent-500 sm:block" /> : <LockIcon className="hidden h-4 w-4 text-accent-500 sm:block" />}Informes privados</span>
       <Link href={booking} className="btn-base btn-primary justify-self-end !min-h-11 !px-3 !py-2 sm:!px-4">Reservar</Link>
     </div></div></header>
     <section className="cinematic-vignette relative h-[86dvh] min-h-[580px] overflow-hidden">
@@ -88,7 +88,31 @@ export default function VehicleReport({ car, report, demo = false }: Props) {
       <div className="border-y border-white/10 py-10"><p className="text-overline text-accent-500">Revisión en detalle</p><h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold tracking-tight md:text-5xl">Ocho capítulos para conocer su estado real</h2></div>
       {definitions.map(definition => <ModuleSection key={definition.id} definition={definition} />)}
       {report.signature && <Reveal><div className="glass-light flex flex-col justify-between gap-5 rounded-3xl p-7 sm:flex-row sm:items-center"><div><p className="text-overline text-accent-500">Responsable del informe</p><p className="mt-2 font-display text-lg font-bold">{report.signature.perito}</p><p className="text-sm text-ink-300">{report.signature.taller}</p><p className="mt-2 text-xs text-ink-500">Emitido el {report.signature.fecha}</p></div><Logo className="h-12 w-auto" /></div></Reveal>}
-      <Reveal as="section" id="reserva" className="scroll-mt-28"><div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-ink-800 to-ink-950 p-7 md:p-12"><div className="grid gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-end"><div><p className="text-overline text-accent-500">Valor y alternativas de pago</p><h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-white md:text-6xl">{car.price}</h2><p className="mt-5 max-w-xl text-base font-light leading-relaxed text-ink-300">Compra al contado, financiamiento o recibe asesoría para elegir la alternativa de pago disponible.</p><div className="mt-6 flex flex-wrap gap-2"><span className="rounded-full border border-white/10 px-4 py-2 text-sm text-ink-200">Contado</span><span className="rounded-full border border-white/10 px-4 py-2 text-sm text-ink-200">Financiamiento</span><span className="rounded-full border border-white/10 px-4 py-2 text-sm text-ink-200">Reserva online</span></div></div><div className="glass-light rounded-2xl p-6"><p className="text-overline text-ink-400">Reserva del vehículo</p><p className="mt-3 font-display text-2xl font-bold text-white">$200.000</p><p className="mt-2 text-sm leading-relaxed text-ink-300">El monto se descuenta del precio final de compra.</p><div className="mt-6 grid gap-3"><Link href={booking} className="btn-base btn-primary w-full">Solicitar reserva <ArrowRightIcon className="h-4 w-4" /></Link><ReservationPaymentButton className="btn-base btn-silver w-full" label="Pagar con Webpay" /></div></div></div></div></Reveal>
+      <Reveal as="section" id="reserva" className="scroll-mt-28">
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-ink-800 to-ink-950 p-4 sm:p-7 md:p-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:items-end lg:gap-10">
+            <div className="@container">
+              <p className="text-overline text-accent-500">Valor y alternativas de pago</p>
+              <h2 className="mt-4 font-display text-[clamp(1.25rem,9cqi,3.75rem)] font-extrabold tracking-tight text-white">{car.price}</h2>
+              <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-ink-300">Compra al contado, financiamiento o recibe asesoría para elegir la alternativa de pago disponible.</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-ink-200">Contado</span>
+                <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-ink-200">Financiamiento</span>
+                <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-ink-200">Reserva online</span>
+              </div>
+            </div>
+            <div className="glass-light rounded-2xl p-4 sm:p-6">
+              <p className="text-overline text-ink-400">Reserva del vehículo</p>
+              <p className="mt-3 font-display text-2xl font-bold text-white">$200.000</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-300">El monto se descuenta del precio final de compra.</p>
+              <div className="mt-6 grid grid-cols-1 gap-3">
+                <Link href={booking} className="btn-base btn-primary w-full">Solicitar reserva <ArrowRightIcon className="h-4 w-4 shrink-0" /></Link>
+                <ReservationPaymentButton className="btn-base btn-silver w-full" label="Pagar con Webpay" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </Reveal>
     </div>
     <footer className="border-t border-white/10 bg-black/20 px-6 py-12 text-center md:py-16">
       <Logo variant="horizontal" className="mx-auto h-24 w-auto md:h-32" />
@@ -117,7 +141,7 @@ function ModuleSection({ definition, nested = false }: { definition: Definition;
   return nested ? content : <Reveal as="section" id={definition.id} className="scroll-mt-28">{content}</Reveal>;
 }
 function Line({ label, datumValue }: { label: string; datumValue?: InspectionDatum }) { const value = datum(datumValue); if (!value) return null; return <div className="grid gap-1 border-b border-white/10 py-3.5 first:pt-0 last:border-0 last:pb-0 sm:grid-cols-[.8fr_1.2fr] sm:gap-6"><dt className="text-xs uppercase tracking-[.13em] text-ink-400">{label}</dt><dd className="text-sm font-medium text-white sm:text-right md:text-base">{value.value}{value.observation && <span className="mt-1 block text-xs font-light text-amber-300">{value.observation}</span>}</dd></div>; }
-function Heading({ index, overline, title }: { index?: string; overline: string; title: string }) { return <div className="mb-8"><div className="flex items-center gap-3">{index && <span className="font-display text-sm font-bold text-accent-500">{index}</span>}<span className="h-px w-8 bg-accent-600" /><span className="text-overline text-ink-400">{overline}</span></div><h2 className="mt-3 max-w-4xl font-display text-2xl font-extrabold tracking-tight md:text-4xl">{title}</h2></div>; }
+function Heading({ index, overline, title }: { index?: string; overline: string; title: string }) { return <div className="mb-8"><div className="flex items-center gap-3">{index && <span className="font-display text-sm font-bold text-accent-500">{index}</span>}<span className="h-px w-8 bg-accent-600" /><span className="text-overline text-ink-400">{overline}</span></div><h2 className="mt-3 max-w-4xl font-display text-xl font-extrabold tracking-tight wrap-anywhere min-[390px]:text-2xl md:text-4xl">{title}</h2></div>; }
 function Observation({ text }: { text: string }) { return <div className="mt-5 border-l-2 border-accent-500 bg-accent-500/[.06] px-4 py-3"><p className="text-overline text-accent-400">Observaciones</p><p className="mt-1 text-sm font-light text-ink-200">{text}</p></div>; }
 function datum(value?: InspectionDatum): { value?: string; observation?: string } | null { if (value === undefined || value === null) return null; if (typeof value === "object") { const main = display(value.value); const observation = display(value.observation); return main || observation ? { value: main ?? undefined, observation: observation ?? undefined } : null; } const main = display(value); return main ? { value: main } : null; }
 function display(value?: InspectionDatum): string | null { if (typeof value === "boolean") return value ? "Sí" : "No"; if (typeof value === "number") return Number.isFinite(value) ? String(value) : null; return typeof value === "string" && validText(value) ? value.trim() : null; }

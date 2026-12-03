@@ -100,9 +100,9 @@ export default function VehicleDetail({ car }: Props) {
 
       {/* Body content */}
       <section className="relative max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-20">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Left: Description + Tech sheet */}
-          <div className="lg:col-span-8 space-y-10 md:space-y-14">
+          <div className="min-w-0 lg:col-span-8 space-y-10 md:space-y-14">
             {/* Description */}
             <div>
               <p className="text-overline text-accent-500 mb-3">Sobre este vehículo</p>

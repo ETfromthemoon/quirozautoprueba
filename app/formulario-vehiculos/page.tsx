@@ -331,7 +331,7 @@ export default function FormularioVehiculosPage() {
                       <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[var(--color-ink-500)]">
                         Tipo de operación
                       </p>
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2">
                         <button
                           type="button"
                           onClick={() => update("tipoOperacion", "Consignación")}
@@ -578,7 +578,7 @@ export default function FormularioVehiculosPage() {
                   )}
 
                   {/* ── Navigation buttons ── */}
-                  <div className={`flex gap-3 ${paso === 0 ? "justify-end" : "justify-between"} mt-6`}>
+                  <div className={`flex flex-col gap-3 min-[480px]:flex-row ${paso === 0 ? "justify-end" : "justify-between"} mt-6`}>
                     {paso > 0 && (
                       <button type="button" onClick={anterior} className="btn-base btn-ghost border border-white/15 !py-3 !px-5">
                         Anterior

@@ -608,6 +608,11 @@ button, a {
   white-space: nowrap;
 }
 
+.btn-base.w-full {
+  white-space: normal;
+  text-align: center;
+}
+
 /* PRIMARY — White clean (moderno suave: sin shimmer, sombra sutil, hover tranquilo) */
 .btn-primary {
   background: #ffffff;

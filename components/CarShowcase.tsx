@@ -323,7 +323,7 @@ export default function CarShowcase({ car, index, total }: Props) {
       {/*  MOBILE — Pill compacta abajo                        */}
       {/* ═══════════════════════════════════════════════════ */}
       <div
-        className="md:hidden absolute left-0 right-0 bottom-4 z-30 px-4 transition-all duration-500 ease-out"
+        className="md:hidden absolute inset-x-0 bottom-24 z-30 px-4 min-[480px]:bottom-4 min-[480px]:pr-24 transition-all duration-500 ease-out"
         style={{
           opacity: isVisible && !isExpanded ? 1 : 0,
           transform: isVisible && !isExpanded ? "translateY(0)" : "translateY(24px)",
@@ -334,28 +334,28 @@ export default function CarShowcase({ car, index, total }: Props) {
         }}
         inert={isExpanded}
       >
-        <div className="glass-panel rounded-full w-full flex items-center pl-5 pr-1.5 py-1.5 gap-2">
+        <div className="glass-panel grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 rounded-3xl py-2 pl-4 pr-2 min-[480px]:flex min-[480px]:rounded-full">
           {/* Left: text info — click to expand modal */}
           <button
             type="button"
             onClick={openExpanded}
-            className="flex-1 min-w-0 text-left cursor-pointer"
+            className="min-w-0 text-left cursor-pointer min-[480px]:flex-1"
             aria-label={`Ver detalles del ${car.brand} ${car.model}`}
           >
             <p className="text-[10px] font-medium text-ink-300 tracking-[0.2em] uppercase leading-none">
               {car.brand}
             </p>
-            <p className="font-display text-base font-bold text-white tracking-tight truncate leading-tight mt-0.5">
+            <p className="font-display text-base font-bold text-white tracking-tight wrap-anywhere leading-tight mt-0.5">
               {car.model}
             </p>
           </button>
 
           {/* Price */}
-          <div className="text-right shrink-0">
+          <div className="col-start-1 row-start-2 flex items-baseline gap-1.5 min-[480px]:block min-[480px]:shrink-0 min-[480px]:text-right">
             <p className="text-[9px] font-medium text-accent-500 tracking-[0.2em] uppercase leading-none">
               Precio
             </p>
-            <p className="text-price text-price-chip text-white mt-0.5 leading-none">
+            <p className="text-price text-price-chip text-white leading-none min-[480px]:mt-0.5">
               {priceShort}
             </p>
           </div>
@@ -364,7 +364,7 @@ export default function CarShowcase({ car, index, total }: Props) {
           <Link
             href={`/vehiculo/${car.id}`}
             onClick={rememberCatalogPosition}
-            className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 active:scale-95 transition-all"
+            className="col-start-2 row-span-2 row-start-1 shrink-0 w-11 h-11 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 active:scale-95 transition-all"
             aria-label={`Abrir ficha de ${car.brand} ${car.model}`}
           >
             <EyeIcon />
@@ -375,7 +375,7 @@ export default function CarShowcase({ car, index, total }: Props) {
             type="button"
             ref={expandButtonRef}
             onClick={openExpanded}
-            className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center bg-gradient-to-br from-accent-500 to-accent-700 shadow-lg shadow-accent-900/50 hover:scale-105 active:scale-95 transition-transform"
+            className="col-start-3 row-span-2 row-start-1 shrink-0 w-11 h-11 rounded-full flex items-center justify-center bg-gradient-to-br from-accent-500 to-accent-700 shadow-lg shadow-accent-900/50 hover:scale-105 active:scale-95 transition-transform"
             aria-label="Expandir detalles"
           >
             <svg
@@ -451,7 +451,7 @@ export default function CarShowcase({ car, index, total }: Props) {
             <p className="font-display text-xs font-medium text-ink-300 tracking-[0.2em] uppercase">
               {car.brand}
             </p>
-            <h3 className="font-display text-3xl font-extrabold text-white tracking-tighter leading-[0.95] mt-0.5">
+            <h3 className="font-display text-3xl font-extrabold text-white tracking-tighter wrap-anywhere leading-[0.95] mt-0.5">
               {car.model}
             </h3>
             {car.variant && (
