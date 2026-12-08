@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Guías por carrocería · Quiroz Automotriz</title>
+  <style>
+    :root { font-family: Arial, Helvetica, sans-serif; color: #18181b; background: #f4f4f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: 1.25rem max(1.5rem, calc((100vw - 1200px) / 2)); background: #18181b; color: white; }
+    header p { margin: .3rem 0 0; color: #d4d4d8; font-size: .9rem; }
+    .brand { color: #ef4444; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    main { max-width: 1200px; margin: auto; padding: 1.25rem 1.5rem 4rem; }
+    .title { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+    h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0; }
+    h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+    .title p { color: #52525b; margin: .35rem 0 0; }
+    label { display: grid; gap: .3rem; font-size: .8rem; font-weight: 700; }
+    select { min-width: 210px; padding: .7rem 1rem; border-radius: .7rem; border: 1px solid #a1a1aa; background: white; color: #18181b; font: inherit; font-size: 1rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+    article { min-width: 0; }
+    article h3 { font-size: 1rem; margin: 0 0 .5rem; }
+    .upload { height: 285px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed #cbd5e1; border-radius: 1.05rem; background: #f8fafc; }
+    .pictogram { width: 160px; height: 160px; background-repeat: no-repeat; background-size: 400% 500%; background-color: white; }
+    .upload p { margin: .55rem 0 0; color: #334155; font-size: .98rem; font-weight: 600; }
+    .upload small { color: #64748b; margin-top: .3rem; font-size: .8rem; }
+    .below { border-top: 1px solid #d4d4d8; margin-top: 2.5rem; padding-top: 1.5rem; }
+    .below p { color: #52525b; line-height: 1.45; }
+    .below .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .below article h3 { font-size: .9rem; min-height: 2rem; }
+    .below .upload { height: 210px; }
+    .below .pictogram { width: 120px; height: 120px; }
+    .below .upload p { font-size: .8rem; }
+    @media (max-width: 780px) { .cards, .below .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .upload { height: 230px; } }
+    @media (max-width: 500px) { .cards, .below .cards { grid-template-columns: 1fr; } }
+    @media print { .below, label { display: none; } header, .upload { print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <header><span class="brand">Quiroz Automotriz · Consignación</span><p>Propuesta de tarjetas ilustrativas para orientar la carga de fotos del vehículo</p></header>
+  <main>
+    <div class="title"><div><h1 id="titulo-categoria"></h1><p>La carrocería de la guía cambia según la categoría elegida.</p></div><label>Tipo de vehículo<select id="categoria"></select></label></div>
+    <div id="principales" class="cards"></div>
+    <section class="below"><h2>Secuencia completa de 20 tomas</h2><p>Estas mismas vistas se mantienen para cada categoría. Los detalles interiores son ilustrativos; el equipamiento real puede variar.</p><div id="completo" class="cards"></div></section>
+  </main>
+  <script>
+    const categorias = {
+      suv: ['SUV', 'suv-monocromo.png'],
+      sedan: ['Sedán', 'sedan-monocromo.png'],
+      hatchback: ['Hatchback', 'hatchback-monocromo.png'],
+      station_wagon: ['Station wagon', 'station-wagon-monocromo.png'],
+      todoterreno: ['Jeep / todoterreno', 'todoterreno-monocromo.png'],
+      pickup: ['Pickup', 'pickup-monocromo.png']
+    };
+    const tomas = [
+      ['Frente y lateral del conductor', 'Desde la esquina delantera del conductor.'],
+      ['Parte trasera y lateral del acompañante', 'Desde la esquina trasera del acompañante.'],
+      ['Frente y lateral del acompañante', 'Desde la esquina delantera del acompañante.'],
+      ['Parte trasera y lateral del conductor', 'Desde la esquina trasera del conductor.'],
+      ['Foto frontal', 'Vehículo de frente y centrado.'],
+      ['Foto trasera', 'Vehículo de atrás y centrado.'],
+      ['Puesto del conductor', 'Desde la puerta del conductor abierta, con volante y tablero.'],
+      ['Puerta del conductor', 'Panel interior y controles del lado del conductor.'],
+      ['Asientos traseros · lado del conductor', 'Abre la puerta trasera del lado del conductor y muestra toda la banca.'],
+      ['Panel de la puerta trasera', 'Manilla y apoyabrazos interiores.'],
+      ['Cabina desde atrás', 'Tablero visto desde la banca trasera.'],
+      ['Consola para pasajeros traseros', 'Espacio entre los asientos delanteros.'],
+      ['Tablero de instrumentos', 'Indicadores y kilometraje.'],
+      ['Volante', 'Aro completo y mandos.'],
+      ['Radio o pantalla central', 'Equipo encendido, si lo tiene.'],
+      ['Cámara o asistencia de estacionamiento', 'Si no la tiene, otra función de la radio.'],
+      ['Botonera central', 'Mandos bajo la radio.'],
+      ['Palanca y consola central', 'Vista desde arriba.'],
+      ['Tablero y consola en diagonal', 'Vista desde el lado del conductor.'],
+      ['Mandos junto al volante', 'Controles próximos a la puerta.']
+    ];
+    const destacados = [0, 1, 2, 3, 4, 5];
+    const selector = document.getElementById('categoria');
+    for (const [key, [nombre]] of Object.entries(categorias)) selector.add(new Option(nombre, key));
+    const params = new URLSearchParams(location.search);
+    selector.value = Object.hasOwn(categorias, params.get('categoria')) ? params.get('categoria') : 'suv';
+    if (params.get('solo') === '1') document.querySelector('.below').hidden = true;
+    function tarjeta(index, archivo) {
+      const [titulo, ayuda] = tomas[index];
+      const articulo = document.createElement('article');
+      const h3 = document.createElement('h3');
+      h3.textContent = `${String(index + 1).padStart(2, '0')} · ${titulo}`;
+      const panel = document.createElement('div');
+      panel.className = 'upload';
+      const icono = document.createElement('div');
+      icono.className = 'pictogram';
+      icono.role = 'img';
+      icono.setAttribute('aria-label', titulo);
+      if (index === 8) {
+        icono.style.backgroundImage = 'url("asientos-traseros-lado-conductor.png")';
+        icono.style.backgroundSize = 'cover';
+        icono.style.backgroundPosition = 'center';
+      } else {
+        icono.style.backgroundImage = `url("${archivo}")`;
+        icono.style.backgroundPosition = `${(index % 4) * 100 / 3}% ${Math.floor(index / 4) * 25}%`;
+      }
+      const accion = document.createElement('p');
+      accion.textContent = 'Selecciona para cargar';
+      const indicacion = document.createElement('small');
+      indicacion.textContent = ayuda;
+      panel.append(icono, accion, indicacion);
+      articulo.append(h3, panel);
+      return articulo;
+    }
+    function mostrar() {
+      const [nombre, archivo] = categorias[selector.value];
+      document.title = `${nombre} · Fotos de consignación · Quiroz Automotriz`;
+      document.getElementById('titulo-categoria').textContent = `Guía de fotos · ${nombre}`;
+      document.getElementById('principales').replaceChildren(...destacados.map(i => tarjeta(i, archivo)));
+      document.getElementById('completo').replaceChildren(...tomas.map((_, i) => tarjeta(i, archivo)));
+    }
+    selector.addEventListener('change', () => { history.replaceState(null, '', `?categoria=${selector.value}`); mostrar(); });
+    mostrar();
+  </script>
+</body>
+</html>
