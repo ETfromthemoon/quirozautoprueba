@@ -61,9 +61,9 @@
       ['Parte trasera y lateral del conductor', 'Desde la esquina trasera del conductor.'],
       ['Foto frontal', 'Vehículo de frente y centrado.'],
       ['Foto trasera', 'Vehículo de atrás y centrado.'],
-      ['Puesto del conductor', 'Desde la puerta del conductor abierta.'],
-      ['Puerta del conductor', 'Panel interior y controles.'],
-      ['Asientos traseros', 'Banca completa desde la puerta.'],
+      ['Puesto del conductor', 'Desde la puerta del conductor abierta, con volante y tablero.'],
+      ['Puerta del conductor', 'Panel interior y controles del lado del conductor.'],
+      ['Asientos traseros · lado del conductor', 'Abre la puerta trasera del lado del conductor y muestra toda la banca.'],
       ['Panel de la puerta trasera', 'Manilla y apoyabrazos interiores.'],
       ['Cabina desde atrás', 'Tablero visto desde la banca trasera.'],
       ['Consola para pasajeros traseros', 'Espacio entre los asientos delanteros.'],
@@ -76,7 +76,7 @@
       ['Tablero y consola en diagonal', 'Vista desde el lado del conductor.'],
       ['Mandos junto al volante', 'Controles próximos a la puerta.']
     ];
-    const destacados = [4, 5, 0, 2, 6, 1];
+    const destacados = [0, 1, 2, 3, 4, 5];
     const selector = document.getElementById('categoria');
     for (const [key, [nombre]] of Object.entries(categorias)) selector.add(new Option(nombre, key));
     const params = new URLSearchParams(location.search);
@@ -86,15 +86,21 @@
       const [titulo, ayuda] = tomas[index];
       const articulo = document.createElement('article');
       const h3 = document.createElement('h3');
-      h3.textContent = titulo;
+      h3.textContent = `${String(index + 1).padStart(2, '0')} · ${titulo}`;
       const panel = document.createElement('div');
       panel.className = 'upload';
       const icono = document.createElement('div');
       icono.className = 'pictogram';
       icono.role = 'img';
       icono.setAttribute('aria-label', titulo);
-      icono.style.backgroundImage = `url("${archivo}")`;
-      icono.style.backgroundPosition = `${(index % 4) * 100 / 3}% ${Math.floor(index / 4) * 25}%`;
+      if (index === 8) {
+        icono.style.backgroundImage = 'url("asientos-traseros-lado-conductor.png")';
+        icono.style.backgroundSize = 'cover';
+        icono.style.backgroundPosition = 'center';
+      } else {
+        icono.style.backgroundImage = `url("${archivo}")`;
+        icono.style.backgroundPosition = `${(index % 4) * 100 / 3}% ${Math.floor(index / 4) * 25}%`;
+      }
       const accion = document.createElement('p');
       accion.textContent = 'Selecciona para cargar';
       const indicacion = document.createElement('small');
