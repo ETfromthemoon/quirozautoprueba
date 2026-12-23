@@ -174,8 +174,7 @@ export async function POST(req: Request) {
         const ficha = await crearConsignacion(key, datos, body.spam);
         if (ficha.nueva) {
           const registro = { ...datos, Consignación: String(ficha.id) };
-          const resume = new URL(ficha.ruta, process.env.NEXT_PUBLIC_SITE_URL || "https://www.quirozautomotriz.cl").href;
-          const results = await Promise.allSettled([saveLead(tipo, registro), sendEmail(tipo, registro, resume)]);
+          const results = await Promise.allSettled([saveLead(tipo, registro), sendEmail(tipo, registro)]);
           if (results.some(result => result.status === "rejected")) console.error("[consignacion] Notificación pendiente", ficha.id);
         }
         return NextResponse.json({ ok: true, ruta: ficha.ruta }, { headers: { "Cache-Control": "no-store" } });
