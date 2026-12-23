@@ -11,11 +11,13 @@ function listen(server) {
 }
 
 let messages = 0;
+const emails = [];
 const smtp = net.createServer((socket) => {
   socket.setEncoding("utf8");
   socket.write("220 localhost test SMTP\r\n");
   let pending = "";
   let data = false;
+  let body = [];
   socket.on("data", (chunk) => {
     pending += chunk;
     let end;
@@ -26,7 +28,11 @@ const smtp = net.createServer((socket) => {
         if (line === ".") {
           data = false;
           messages++;
+          emails.push(body.join("\n"));
+          body = [];
           socket.write("250 queued\r\n");
+        } else {
+          body.push(line);
         }
       } else if (/^EHLO /i.test(line)) {
         socket.write("250-localhost\r\n250 AUTH PLAIN\r\n");
@@ -164,6 +170,7 @@ try {
   assert.equal(initial.status, 200);
   const { ruta } = await initial.json();
   assert.match(ruta, /^\/consignacion\/fotos\?ficha=73#1900000000\.[a-f0-9]{64}$/);
+  assert.doesNotMatch(emails.at(-1), /consignacion\/fotos|Continuar con las fotos/, "la confirmación de datos no sugiere cargar fotos");
   const retry = await post(intake);
   assert.equal((await retry.json()).ruta, ruta);
   assert.equal(fichas.size, 1);

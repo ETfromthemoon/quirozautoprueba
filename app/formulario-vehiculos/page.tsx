@@ -207,13 +207,7 @@ export default function FormularioVehiculosPage() {
         throw new Error(result.error || "No se pudo enviar la ficha");
       }
       if (form.tipoOperacion === "Consignación") {
-        const { ruta } = await response.json();
-        if (typeof ruta !== "string" || !/^\/consignacion\/fotos\?ficha=\d+#\d+\.[a-f0-9]{64}$/.test(ruta)) {
-          throw new Error("No pudimos abrir las fotos. Vuelve a intentar.");
-        }
         sessionStorage.removeItem("quiroz-solicitud-web");
-        window.location.assign(ruta.replace("#", "&guardada=1#"));
-        return;
       }
       setSent(true);
     } catch (error) {
@@ -247,7 +241,7 @@ export default function FormularioVehiculosPage() {
               Ficha de vehículo
             </h1>
             <p className="text-lg md:text-xl text-[var(--color-ink-300)] leading-relaxed max-w-xl mx-auto">
-              {form.tipoOperacion === "Consignación" ? "Guarda los datos de tu vehículo. Puedes agregar las 20 fotos ahora o más adelante." : "Completa los datos y te contactaremos para coordinar la visita."}
+              {form.tipoOperacion === "Consignación" ? "Completa los datos de tu vehículo para registrar la consignación." : "Completa los datos y te contactaremos para coordinar la visita."}
             </p>
           </div>
         </section>
